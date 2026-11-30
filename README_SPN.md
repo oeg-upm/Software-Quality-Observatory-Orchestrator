@@ -263,13 +263,15 @@ https://ollama.com/
       ambos valores corresponden a dashboards por defecto de dashverse
 
    - `DASHVERSE_JWT` token generado por la API de DashVERSE para publicar assessments desde n8n
-   - `WIKIBASE_USER` y `WIKIBASE_PASSWORD`: cuenta y contraseña de bot utilizadas por SALTBot.
+   - `WIKIBASE_USER` y `WIKIBASE_PASSWORD`: usuario `Usuario@Aplicacion` y contraseña generada en `Special:BotPasswords`, no la contraseña principal.
    - `OPENALEX_API_KEY`: clave opcional de OpenAlex para reducir las limitaciones de las peticiones anónimas.
    - `LLM_MODEL`: nombre del modelo de Ollama, por ejemplo `qwen3.5:4b`.
 
    - `SUPERSET_PUBLIC_DOMAIN` dominio público usado por el navegador para cargar los dashboards. En local se utiliza `http://localhost:8088`.
 
       El archivo `/containers/.env.example` contiene todos los nombres necesarios; hay que sustituir los tokens, rutas e identificadores de dashboard.
+
+La creación de la cuenta, los permisos, la aprobación como bot y los errores de login se explican en [Configuración de SALTBot](docs/saltbot.md#configuracion). La contraseña de bot no concede ese estado; recrear n8n cuando cambien las credenciales.
 
 
 **A tener en cuenta**:  

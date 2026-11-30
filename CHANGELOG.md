@@ -26,6 +26,8 @@
 - Integrado con SALTBot para resumir descripciones de software y abstracts de artículos, con fallback y validación de hasta 250 caracteres.
 
 # SALTBOT
+- Añadidos los detalles `code`, `info` y `messages` de los errores de MediaWiki en el updater.
+- Añadida una espera mínima de 15 segundos entre creaciones y guardados en Wikidata para respetar el límite de escritura.
 - Integrado SALTBot en SQOO mediante `saltbot_workflow`, con filtros y actualización opcional de Wikidata.
 - Añadidos `status.json` y `structured_operations.json` para monitorización y operaciones por repositorio.
 - Mejoradas la detección de artículos y autores, la deduplicación y los reintentos ante errores de API.

@@ -6,21 +6,33 @@ type: software
 authors:
   - given-names: Sergio
     family-names: Zaballos Herrera
-    affiliation: Escuela Técnica Superior de Ingenieros Informáticos, Universidad Politécnica de Madrid (ETSIINF-UPM)
+    affiliation: Ontology Engineering Group, Universidad Politécnica de Madrid (ETSIINF-UPM)
     email: s.zaballosh@gmail.com
     orcid: https://orcid.org/0009-0000-3795-2767
 contact:
   - given-names: Sergio
     family-names: Zaballos Herrera
-    affiliation: Escuela Técnica Superior de Ingenieros Informáticos, Universidad Politécnica de Madrid (ETSIINF-UPM)
+    affiliation: Ontology Engineering Group, Universidad Politécnica de Madrid (ETSIINF-UPM)
     email: s.zaballosh@gmail.com
     orcid: https://orcid.org/0009-0000-3795-2767
 abstract: >-
-  A modular and containerized orchestrator for assessing research software
-  quality. It uses n8n and RabbitMQ to coordinate incremental metadata
-  extraction with SOCA and SOMEF, FAIR quality assessments with RSFC and
-  RESQUI, metadata checks with rsmetacheck-bot and RsMetaCheck, publication
-  to DashVERSE, and generation of a software catalogue portal.
+    SQOO (Software Quality Observatory Orchestrator) is a modular,
+    containerized platform designed to automate the cataloguing 
+    and quality assessment of research software. It integrates
+    specialized tools to extract and enrich software metadata, 
+    assess FAIRness and software quality, and validate 
+    metadata completeness and consistency. 
+    Through automated workflows orchestrated 
+    with n8n and RabbitMQ, SQOO enables scalable 
+    and incremental processing of GitHub repositories. 
+    It also incorporates AI-assisted metadata enrichment 
+    through SALTBot and supports linking research software 
+    to related scientific publications through Wikidata. 
+    The resulting information and assessments are made 
+    accessible through DashVERSE and an automatically 
+    generated web-based software catalogue, 
+    facilitating the discovery, analysis, 
+    and evaluation of research software.
 keywords:
   - research software
   - software quality assessment
@@ -32,8 +44,8 @@ keywords:
   - Docker
   - DashVERSE
 license: Apache-2.0
-version: 0.13.0
-date-released: 2026-07-12
+version: 0.14.0
+date-released: 2026-11-30
 identifiers:
   - type: doi
     value: 10.5281/zenodo.18879858
@@ -52,14 +64,14 @@ references:
   # SOMEF - metadata extraction
   - type: software
     title: SOMEF
-    version: "0.11.1"
+    version: "0.11.5"
     repository-code: https://github.com/KnowledgeCaptureAndDiscovery/somef
     url: https://github.com/KnowledgeCaptureAndDiscovery/somef
 
   # RSFC - FAIR assessment
   - type: software
     title: RSFC
-    version: "0.2.0"
+    version: "0.2.2"
     repository-code: https://github.com/oeg-upm/rsfc
     url: https://github.com/oeg-upm/rsfc
 
@@ -72,7 +84,7 @@ references:
   # rsmetacheck-bot - metadata quality bot
   - type: software
     title: rsmetacheck-bot
-    version: "0.6.0"
+    version: "0.6.2"
     repository-code: https://github.com/SoftwareUnderstanding/rsmetacheck-bot
     url: https://github.com/SoftwareUnderstanding/rsmetacheck-bot
 
@@ -89,3 +101,16 @@ references:
     version: "0.3.0"
     repository-code: https://github.com/EVERSE-ResearchSoftware/DashVERSE
     url: https://github.com/EVERSE-ResearchSoftware/DashVERSE
+
+  # SALTBot - software and article linking (local adaptation)
+  - type: software
+    title: SALTBot
+    version: "0.1.0"
+    repository-code: https://github.com/SoftwareUnderstanding/SALTbot
+    url: https://github.com/SoftwareUnderstanding/SALTbot
+
+  # Ollama - local description generation
+  - type: software
+    title: Ollama
+    repository-code: https://github.com/ollama/ollama
+    url: https://ollama.com/

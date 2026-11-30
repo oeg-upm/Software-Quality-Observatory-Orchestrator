@@ -26,14 +26,22 @@
   - By Script:create the `.env` file (use .env.example as template)  & fill the features:
       ```
       MEDIAWIKI_API_URL= 
-      WIKIBASE_USER= # Mandatory, your wikibase user bot
-      WIKIBASE_PASSWORD=  # Mandatory, your wikibase user pwd
+      WIKIBASE_USER=Username@Application # Mandatory, full BotPasswords login name
+      WIKIBASE_PASSWORD=generated_bot_password # Mandatory, not the main account password
       GITHUB_API_TOKEN=   # Recommended, due to GithubApiLimits
       OPENALEX_API_KEY=   # Optional, authenticates OpenAlex article searches
       SPARQL_ENDPOINT_URL=
       WIKIBASE_URL=
       ``` 
   after that, run the script `configure_from_env.sh`
+
+For Wikidata, use a dedicated account and create an application password at [Special:BotPasswords](https://www.wikidata.org/wiki/Special:BotPasswords). Select `Basic rights`, `Edit existing pages` and `Create, edit, and move pages`; use the generated `Username@Application` and password with `configure` or the environment variables. The allowed IP ranges must include the deployment machine, and the allowed-pages field can remain empty.
+
+A [bot password](https://www.mediawiki.org/wiki/Manual:Bot_passwords) authenticates the application; it does not grant bot approval or remove account restrictions. [Autoconfirmation](https://www.wikidata.org/wiki/Wikidata:Autoconfirmed_users), [manual confirmation](https://www.wikidata.org/wiki/Wikidata:Requests_for_permissions/Other_rights) and [bot approval](https://www.wikidata.org/wiki/Wikidata:Requests_for_permissions/Bot) are separate processes. Pause bulk creation and request review if an abuse filter rejects edits.
+
+For Docker Compose, single-quote credentials in `.env` to preserve characters such as `$`, then recreate the service that launches SALTBot after changing them. A file passed directly to `docker run --env-file` must omit those quotes. Forward credentials from the launching container with `-e WIKIBASE_USER -e WIKIBASE_PASSWORD` rather than inserting their values into a shell command.
+
+`describe` logs in before creating `status.json`. An additional-verification login error requires checking the BotPasswords credentials and the launching service's current environment; configuration success alone does not confirm authentication. Temporarily omit `--rm` and inspect `docker logs CONTAINER_ID` to diagnose early exits. For SQOO, the full setup is documented in [SALTBot configuration](../../../docs/saltbot.md#configuracion).
 
 `saltbot configure` accepts an optional OpenAlex API key, defaulting to `OPENALEX_API_KEY` from the environment. The configuration script reads the same variable; article searches send it as a Bearer header on every request and retry. Existing configurations without this key continue using anonymous OpenAlex access.
 

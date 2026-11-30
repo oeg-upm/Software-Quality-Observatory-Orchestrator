@@ -28,9 +28,11 @@ Copiar `containers/.env.example` como `containers/.env` y completar:
       ambos valores corresponden a dashboards por defecto de dashverse
 - `SUPERSET_PUBLIC_DOMAIN`: `http://localhost:8088` en local.
 - `DASHVERSE_JWT`: token generado por la API de DashVERSE.
-- `WIKIBASE_USER` y `WIKIBASE_PASSWORD`: cuenta y contraseña de bot para SALTBot.
+- `WIKIBASE_USER` y `WIKIBASE_PASSWORD`: usuario `Usuario@Aplicacion` y contraseña generada en `Special:BotPasswords` para SALTBot.
 - `OPENALEX_API_KEY`: clave opcional para las consultas de OpenAlex.
 - `LLM_MODEL`: modelo de Ollama, por ejemplo `qwen3.5:4b`.
+
+Preparar la cuenta, los permisos y la contraseña siguiendo [Configuración de SALTBot](saltbot.md#configuracion). La contraseña de bot no concede aprobación para automatizar ediciones; al cambiar las credenciales hay que recrear n8n.
 
 El workflow pasa `LLM_MODEL` al contenedor de SALTBot. `OLLAMA_HOST` usa `http://ollama:11434` por defecto; en local puede apuntar a `http://localhost:11434`. Ollama resume las descripciones SOMEF largas y los abstracts de OpenAlex, con validación de hasta 250 caracteres y descripción alternativa si falla. Ver [SALTBot](saltbot.md).
 

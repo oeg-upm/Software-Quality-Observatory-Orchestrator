@@ -46,7 +46,23 @@ n8n genera un `config.json` con el inventario completo. El bot localiza la snaps
 
 `saltbot-heavy` incluye SALTBot y SOMEF 0.11.5. Reutiliza los metadatos SOCA para localizar artículos, generar operaciones y enlazar software con artículos. `describe` mantiene el estado del lote y continúa con los siguientes repositorios si alguno falla.
 
-Ollama genera las descripciones largas del software y resume los abstracts disponibles en OpenAlex. Los resultados se validan antes de incluirlos en las operaciones. Los filtros, salidas y límites se explican en [SALTBot](saltbot.md).
+SALTBot prioriza `preferred-citation`, las demás citas y BibTeX. Busca artículos en Wikidata por DOI, URL y título, después en OpenAlex y, como último recurso, acepta una cita científica con título y URL, incluidos artículos CEUR. El software se busca por URL; el fallback por nombre requiere un candidato único enlazado al artículo. SOMEF permite excluir ontologías y el workflow admite exclusiones adicionales.
+
+Solo se generan operaciones si hay artículo. Las entidades existentes se reutilizan y reciben los enlaces que falten; los títulos y autores se añaden al crear entidades nuevas. Los autores del artículo se priorizan desde la cita y los del software salen del bloque raíz `authors` del CFF. No se crean autores ni statements de URL de descarga; se elige una licencia. Un artículo compartido se crea una sola vez por DOI, OpenAlex ID o URL en cada ejecución.
+
+Ollama resume la primera descripción SOMEF no vacía si supera 250 caracteres y los abstracts de OpenAlex para artículos nuevos. El prompt pide menos de 200 caracteres y hasta 20 palabras; se valida únicamente una longitud de 1 a 250 caracteres. Si falta el texto o falla la generación, se utiliza una descripción alternativa. No se extraen abstracts de PDFs ni se cambian descripciones de entidades existentes. `ollama-init` descarga `LLM_MODEL`; comprobarlo con `docker exec ollama ollama list`.
+
+Las consultas reintentan errores transitorios y registran el fallo si se agotan. `update` agrupa los statements por entidad y separa las escrituras al menos 5 segundos por proceso, manteniendo las esperas por `maxlag`. Los errores de MediaWiki incluyen `code`, `info` y `messages`. El [workflow](flujo.md#4-saltbot) describe las salidas y la actualización.
+
+### Credenciales de SALTBot
+
+Utilizar una cuenta de Wikidata dedicada e identificar a su operador. En [Special:BotPasswords](https://www.wikidata.org/wiki/Special:BotPasswords), crear una contraseña con `Basic rights`, `Edit existing pages` y `Create, edit, and move pages`. Dejar las páginas permitidas sin restringir y permitir la IP de la máquina que lo ejecuta.
+
+Definir `WIKIBASE_USER` como `Usuario@Aplicacion` y `WIKIBASE_PASSWORD` con la contraseña generada, no la principal. La contraseña de bot no concede [autoconfirmación](https://www.wikidata.org/wiki/Wikidata:Autoconfirmed_users) ni [aprobación como bot](https://www.wikidata.org/wiki/Wikidata:Requests_for_permissions/Bot). Ante rechazos de filtros, pausar las creaciones y solicitar revisión.
+
+Configurar también `OPENALEX_API_KEY` (opcional) y `LLM_MODEL` en `containers/.env`; `OLLAMA_HOST` usa `http://ollama:11434` por defecto. En Compose, las comillas simples conservan caracteres como `$`; un fichero para `docker run --env-file` debe ir sin esas comillas. Los nodos deben pasar las variables por nombre, por ejemplo `-e WIKIBASE_USER -e WIKIBASE_PASSWORD`, evitando insertar las credenciales en el comando.
+
+Tras cambiar las credenciales, recrear n8n desde `containers/` con `docker compose up -d --no-deps --force-recreate n8n`; en OEG añadir `-f docker-compose.oeg.yml` después de `docker compose`. `SALTBot configuration created successfully` no confirma el login. Ante verificación adicional, comprobar las credenciales de bot; para diagnosticar una salida inmediata, quitar temporalmente `--rm` y consultar `docker logs ID_CONTENEDOR`.
 
 ## DashVERSE y portal
 

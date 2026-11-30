@@ -64,11 +64,22 @@ Las snapshots se guardan en `outputs/sw-metadata-bot/<project>/runs/<snapshot>/`
 
 `saltbot_workflow.json` recibe `project`, `repos_url` y `update_wikidata`. La lista `excluded` del nodo `Filter repos` permite omitir repositorios. `Prepare SALTBot metadata dir` selecciona el último SOMEF de cada uno desde SOCA y lo copia a `outputs/saltbot/<project>/metadata-selected/`.
 
-`describe` se lanza en segundo plano. n8n espera 30 segundos a que exista `status.json` y consulta su estado hasta que termina. SALTBot guarda las operaciones y los errores por repositorio; si el fichero de operaciones tiene contenido y `update_wikidata` es `true`, ejecuta `update`. Más detalles en [SALTBot](saltbot.md).
-
-El login de Wikidata usa una contraseña de aplicación y el usuario `Usuario@Aplicacion`; se realiza antes de crear `status.json`. Si el fichero no aparece, revisar los logs y la [configuración de las credenciales](saltbot.md#configuracion).
-
 La llamada a SALTBot del workflow principal usa `repos_url` de SOCA para procesar solo repositorios nuevos o modificados. Para una primera ejecución sobre todo el inventario se puede conectar temporalmente `all_repos_url`.
+
+`describe` se lanza en segundo plano. n8n comprueba que exista `status.json` tras 30 segundos y consulta su estado hasta finalizar. El login se realiza antes de crear el fichero: si no aparece, revisar los logs y las [credenciales](desarrollo.md#credenciales-de-saltbot).
+
+Las salidas se guardan en `outputs/saltbot/<project>/`:
+
+| Fichero | Contenido |
+| --- | --- |
+| `status.json` | Estado, repositorios procesados y errores |
+| `structured_operations.json` | Operaciones por repositorio y fichero SOMEF |
+| `operation_list.txt` | Operaciones del lote para `update` |
+| `results.txt` | Artículos, software y enlaces encontrados |
+
+Un repositorio fallido no detiene los siguientes; revisar `failed_repos` al terminar. Mantener `update_wikidata: false` mientras se revisan las operaciones. Con `true`, el workflow ejecuta `update` solo si `operation_list.txt` tiene contenido.
+
+`update` registra guardados, errores y esperas de Wikidata, incluido `maxlag`; `status.json` corresponde solo a `describe`. Los ficheros de operaciones se conservan: si una actualización es parcial, preparar un fichero con lo pendiente y los QID confirmados antes de repetirla. Las operaciones `create` crean entidades nuevas.
 
 ## 5. Portales
 

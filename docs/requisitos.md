@@ -6,10 +6,11 @@
 - Python 3.11 o 3.12 para desarrollo local.
 - Git.
 - Token de GitHub recomendado para evitar el rate limit y publicar issues.
+- Token de OpenAlex opcional (`OPENALEX_API_KEY`) para las búsquedas de artículos de SALTBot.
 
 En Windows, Docker Desktop debe tener activada la integración con WSL si se despliega DashVERSE.
 
-SALTBot utiliza una cuenta con contraseña de bot de Wikidata y, opcionalmente, una clave de OpenAlex. Para generar descripciones con Ollama hace falta descargar el modelo indicado por `LLM_MODEL` y disponer de memoria suficiente para ese modelo y los workers.
+SALTBot utiliza una cuenta con contraseña de bot de Wikidata; ver [configuración](desarrollo.md#credenciales-de-saltbot). Para generar descripciones con Ollama hace falta descargar el modelo indicado por `LLM_MODEL` y disponer de memoria suficiente para ese modelo y los workers.
 
 ## DashVERSE
 

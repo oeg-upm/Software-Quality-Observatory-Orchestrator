@@ -32,9 +32,9 @@ Copiar `containers/.env.example` como `containers/.env` y completar:
 - `OPENALEX_API_KEY`: clave opcional para las consultas de OpenAlex.
 - `LLM_MODEL`: modelo de Ollama, por ejemplo `qwen3.5:4b`.
 
-Preparar la cuenta, los permisos y la contraseña siguiendo [Configuración de SALTBot](saltbot.md#configuracion). La contraseña de bot no concede aprobación para automatizar ediciones; al cambiar las credenciales hay que recrear n8n.
+Preparar la cuenta, los permisos y la contraseña siguiendo [Configuración de SALTBot](desarrollo.md#credenciales-de-saltbot). La contraseña de bot no concede aprobación para automatizar ediciones; al cambiar las credenciales hay que recrear n8n.
 
-El workflow pasa `LLM_MODEL` al contenedor de SALTBot. `OLLAMA_HOST` usa `http://ollama:11434` por defecto; en local puede apuntar a `http://localhost:11434`. Ollama resume las descripciones SOMEF largas y los abstracts de OpenAlex, con validación de hasta 250 caracteres y descripción alternativa si falla. Ver [SALTBot](saltbot.md).
+El workflow pasa `LLM_MODEL` al contenedor de SALTBot. `OLLAMA_HOST` usa `http://ollama:11434` por defecto; en local puede apuntar a `http://localhost:11434`. Ollama resume las descripciones SOMEF largas y los abstracts de OpenAlex, con validación de hasta 250 caracteres y descripción alternativa si falla. Ver [SALTBot y Ollama](desarrollo.md#saltbot-y-ollama).
 
 Tanto `docker-compose.yml` como `docker-compose.oeg.yml` incluyen `ollama` y `ollama-init`: el inicializador espera al healthcheck de Ollama y descarga el modelo indicado por `LLM_MODEL`, guardado en el volumen persistente `ollama_data`. Esperar a que finalice la descarga antes de ejecutar SALTBot. Ambos montan en n8n el script de backups en `/opt/scripts/backup_outputs.sh` y la carpeta `containers/backups` en `/data/backups`; la variante OEG mantiene `network_mode: host` para n8n.
 

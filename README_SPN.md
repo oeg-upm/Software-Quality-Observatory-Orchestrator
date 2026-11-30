@@ -104,7 +104,7 @@ n8n genera un `config.json` con el inventario completo. El bot localiza la snaps
 
 `saltbot-heavy` procesa los metadatos SOMEF de SOCA, busca artículos en Wikidata u OpenAlex y genera operaciones para enlazarlos con el software. `status.json` permite seguir la ejecución y `structured_operations.json` agrupa las operaciones por repositorio. Un fallo no detiene el resto del lote.
 
-`update_wikidata` controla la publicación. Ollama resume las descripciones largas del software y los abstracts disponibles en OpenAlex, aceptando hasta 250 caracteres. Los filtros, salidas y funcionamiento de `update` se describen en [SALTBot](docs/saltbot.md).
+`update_wikidata` controla la publicación. Ollama resume las descripciones largas del software y los abstracts disponibles en OpenAlex, aceptando hasta 250 caracteres. Los filtros, salidas y funcionamiento de `update` se describen en el [workflow](docs/flujo.md#4-saltbot) y en [Desarrollo](docs/desarrollo.md#saltbot-y-ollama).
 
 ### DashVERSE y portal
 
@@ -160,6 +160,7 @@ El nodo `Conf` define:
 - Python 3.11 o 3.12 para desarrollo local.
 - Git.
 - Token de GitHub recomendado para evitar el rate limit y publicar issues.
+- Token de OpenAlex opcional (`OPENALEX_API_KEY`) para las búsquedas de artículos de SALTBot.
 
 En Windows, Docker Desktop debe tener activada la integración con WSL si se despliega DashVERSE.
 
@@ -271,7 +272,7 @@ https://ollama.com/
 
       El archivo `/containers/.env.example` contiene todos los nombres necesarios; hay que sustituir los tokens, rutas e identificadores de dashboard.
 
-La creación de la cuenta, los permisos, la aprobación como bot y los errores de login se explican en [Configuración de SALTBot](docs/saltbot.md#configuracion). La contraseña de bot no concede ese estado; recrear n8n cuando cambien las credenciales.
+La creación de la cuenta, los permisos, la aprobación como bot y los errores de login se explican en [Configuración de SALTBot](docs/desarrollo.md#credenciales-de-saltbot). La contraseña de bot no concede ese estado; recrear n8n cuando cambien las credenciales.
 
 
 **A tener en cuenta**:  

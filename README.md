@@ -91,7 +91,7 @@ n8n generates a `config.json` with the complete inventory. The bot locates the p
 
 `saltbot-heavy` processes SOMEF metadata from SOCA, finds scientific articles in Wikidata or OpenAlex and generates operations to link them to the software. `status.json` tracks execution and `structured_operations.json` groups operations by repository. A failed repository does not stop the rest of the batch.
 
-`update_wikidata` controls publication. Ollama summarizes long software descriptions and available OpenAlex abstracts, accepting descriptions of up to 250 characters. See [SALTBot](docs/saltbot.md) for filters, outputs and update behavior.
+`update_wikidata` controls publication. Ollama summarizes long software descriptions and available OpenAlex abstracts, accepting descriptions of up to 250 characters. See the [workflow](docs/flujo.md#4-saltbot) and [development documentation](docs/desarrollo.md#saltbot-y-ollama) for filters, outputs and update behavior.
 
 ### DashVERSE and Portal
 
@@ -139,6 +139,7 @@ The `Conf` node defines:
 - Python 3.11 or 3.12 for local development.
 - Git.
 - GitHub token recommended to avoid the rate limit and publish issues.
+- Optional OpenAlex API token (`OPENALEX_API_KEY`) for SALTBot article searches.
 
 On Windows, Docker Desktop must have WSL integration enabled if DashVERSE is deployed.
 
@@ -223,7 +224,7 @@ A `.env` file must be created in the `containers` directory containing the envir
 
 `containers/.env.example` contains all required names. Tokens, paths and dashboard identifiers must be replaced.
 
-See [SALTBot configuration](docs/saltbot.md#configuracion) for account setup, required grants, bot approval and login troubleshooting. A bot password does not grant bot status; recreate n8n after changing its credentials.
+See [SALTBot configuration](docs/desarrollo.md#credenciales-de-saltbot) for account setup, required grants, bot approval and login troubleshooting. A bot password does not grant bot status; recreate n8n after changing its credentials.
 
 Keep in mind:
 

@@ -13,6 +13,7 @@
 - Python >=3.11,<3.13
 - poetry: `pip install poetry`
 - Docker in case you want to use it by Docker image
+- Optional OpenAlex API token (`OPENALEX_API_KEY`) for article searches.
 
 ## INSTALLATION
     
@@ -41,7 +42,7 @@ A [bot password](https://www.mediawiki.org/wiki/Manual:Bot_passwords) authentica
 
 For Docker Compose, single-quote credentials in `.env` to preserve characters such as `$`, then recreate the service that launches SALTBot after changing them. A file passed directly to `docker run --env-file` must omit those quotes. Forward credentials from the launching container with `-e WIKIBASE_USER -e WIKIBASE_PASSWORD` rather than inserting their values into a shell command.
 
-`describe` logs in before creating `status.json`. An additional-verification login error requires checking the BotPasswords credentials and the launching service's current environment; configuration success alone does not confirm authentication. Temporarily omit `--rm` and inspect `docker logs CONTAINER_ID` to diagnose early exits. For SQOO, the full setup is documented in [SALTBot configuration](../../../docs/saltbot.md#configuracion).
+`describe` logs in before creating `status.json`. An additional-verification login error requires checking the BotPasswords credentials and the launching service's current environment; configuration success alone does not confirm authentication. Temporarily omit `--rm` and inspect `docker logs CONTAINER_ID` to diagnose early exits. For SQOO, the setup is documented in [SALTBot configuration](../../../docs/desarrollo.md#credenciales-de-saltbot).
 
 `saltbot configure` accepts an optional OpenAlex API key, defaulting to `OPENALEX_API_KEY` from the environment. The configuration script reads the same variable; article searches send it as a Bearer header on every request and retry. Existing configurations without this key continue using anonymous OpenAlex access.
 

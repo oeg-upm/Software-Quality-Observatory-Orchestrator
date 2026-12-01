@@ -1,20 +1,15 @@
-ARG PYTHON_VERSION=3.12
+FROM ghcr.io/softwareunderstanding/rsmetacheck-bot:0.6.3
 
-FROM python:${PYTHON_VERSION}-slim-trixie
-COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
+ENV NLTK_DATA=/usr/local/share/nltk_data
 
-# git is required to resolve the metacheck git source dependency
-RUN apt-get update && apt-get install -y --no-install-recommends git \
-    && rm -rf /var/lib/apt/lists/*
+RUN uv run python -m nltk.downloader -d /usr/local/share/nltk_data \
+    wordnet \
+    omw-1.4 \
+    punkt \
+    punkt_tab \
+    stopwords
 
-# Copy the project into the image
-COPY . /app
+COPY initial_configs.sh /usr/local/bin/initial_configs.sh
+RUN chmod +x /usr/local/bin/initial_configs.sh
 
-# Disable development dependencies
-ENV UV_NO_DEV=1
-
-# Sync the project into a new environment, asserting the lockfile is up to date.
-WORKDIR /app
-RUN uv sync --locked
-
-CMD ["uv", "run", "rsmetacheck-bot", "--help"]
+ENTRYPOINT ["/usr/local/bin/initial_configs.sh"]

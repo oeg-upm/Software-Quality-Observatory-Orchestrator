@@ -75,10 +75,11 @@
 
 
   "programmingLanguage": {
-    "@type": "ComputerLanguage",
-    "name": "Python",
-    "url": "https://www.python.org/"
-  },
+      "@type": "ComputerLanguage",
+      "name": "Python",
+      "version": ">=3.11,<3.13",
+      "url": "https://www.python.org/"
+    },
   "runtimePlatform": [
     "Docker",
     "Python >=3.11,<3.13",
@@ -90,8 +91,10 @@
     "macOS"
   ],
   "softwareRequirements": [
-    "Docker with Docker Compose",
-    "Python >=3.11,<3.13"
+    "docker==29.9.3",
+    "docker compose==5.7.0",
+    "python >=3.11,<3.13",
+    "mkdocs==1.6.1"
   ],
   "relatedLink": [
     "https://github.com/oeg-upm/soca",

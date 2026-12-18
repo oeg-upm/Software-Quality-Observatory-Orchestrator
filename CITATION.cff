@@ -84,14 +84,14 @@ references:
   # rsmetacheck-bot - metadata quality bot
   - type: software
     title: rsmetacheck-bot
-    version: "0.6.2"
+    version: "0.6.3"
     repository-code: https://github.com/SoftwareUnderstanding/rsmetacheck-bot
     url: https://github.com/SoftwareUnderstanding/rsmetacheck-bot
 
   # RsMetaCheck - metadata checks engine
   - type: software
     title: RsMetaCheck
-    version: ">=0.3.6"
+    version: ">=0.3.9"
     repository-code: https://github.com/SoftwareUnderstanding/rsmetacheck
     url: https://github.com/SoftwareUnderstanding/rsmetacheck
 

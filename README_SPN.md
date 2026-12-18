@@ -94,7 +94,7 @@ RESQUI utiliza el mismo patrón de staging, estado y eliminación de resultados 
 
 ### rsmetacheck-bot
 
-Las imágenes `rsmetacheck-bot:latest` y `rsmetacheck-bot-conf:latest` contienen rsmetacheck-bot 0.6.2 y los recursos NLTK/SOMEF necesarios.
+`rsmetacheck-bot-conf:latest` se construye desde `integrations/rsmetacheck-bot`, usando como base `ghcr.io/softwareunderstanding/rsmetacheck-bot:0.6.3`. El Dockerfile local añade recursos NLTK y la configuración de SOMEF; el código del bot ya no está vendorizado en SQOO.
 
 n8n genera un `config.json` con el inventario completo. El bot localiza la snapshot anterior, compara commits y copia los artefactos de repositorios sin cambios. Los informes se guardan en `outputs/sw-metadata-bot/<project>/runs/<snapshot>/`. Esta ruta conserva el nombre histórico para que el portal SOCA pueda reutilizar los informes existentes.
 
@@ -227,10 +227,10 @@ https://github.com/KnowledgeCaptureAndDiscovery/somef/releases/tag/0.11.5
 - DASHVERSE 0.3.0: 
 https://github.com/EVERSE-ResearchSoftware/DashVERSE/releases/tag/v0.3.0
 
-- rsmetacheck-bot 0.6.2:
+- rsmetacheck-bot 0.6.3:
 https://github.com/SoftwareUnderstanding/rsmetacheck-bot/releases
 
-- RsMetaCheck >=0.3.8:
+- RsMetaCheck >=0.3.9:
 https://github.com/SoftwareUnderstanding/rsmetacheck/releases
 
 - SALTBot 0.0.1 (última release oficial; adaptación local 0.1.0):
@@ -305,15 +305,14 @@ Las imágenes pueden construirse con `scripts/build-docker-images.sh` en WSL/Lin
    - `resqui-heavy`:
       - Directorio desde el que crearla: `/containers/resqui_container`
       - Mandato: `docker build -t resqui-heavy .`
-   - `rsmetacheck-bot`:
-      - Directorio desde el que crearla: `/integrations/rsmetacheck-bot`
-      - Mandato: `docker build -t rsmetacheck-bot .`
    - `rsmetacheck-bot-conf`:
-      - Directorio desde el que crearla: `/containers/rsmetacheck-bot_container`
-      - Mandato: `docker build -t rsmetacheck-bot-conf .`
+      - Directorio desde el que crearla: `/integrations/rsmetacheck-bot`
+      - Mandato: `docker build -t rsmetacheck-bot-conf:latest .`
    - `saltbot-heavy`:
       - Directorio desde el que crearla: `/containers/saltbot_container/SALTBot`
       - Mandato: `docker build -t saltbot-heavy .`
+
+   Docker descarga la imagen base fijada de rsmetacheck-bot desde GHCR durante el build; no hay que construir otra imagen base local.
 
    Estas son las imágenes del orquestador SQOO. Las imágenes propias de DashVERSE (`dashverse/backend` y `dashverse/frontend`) no se construyen con estos scripts: las construye `just deploy` desde `integrations/DashVERSE` usando `minikube image build`.
 

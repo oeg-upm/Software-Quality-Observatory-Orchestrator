@@ -1,4 +1,6 @@
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18879858.svg)](https://doi.org/10.5281/zenodo.18879858)[![Project Status: Active ](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](https://www.apache.org/licenses/LICENSE-2.0)[![GitHub release](https://img.shields.io/github/v/release/oeg-upm/Software-Quality-Observatory-Orchestrator?include_prereleases)](https://github.com/oeg-upm/Software-Quality-Observatory-Orchestrator/releases)![RSFC_Coverage](https://img.shields.io/badge/rsfc-coverage_83%25-green)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18879858.svg)](https://doi.org/10.5281/zenodo.18879858)[![Software Heritage](https://archive.softwareheritage.org/badge/origin/https://github.com/oeg-upm/Software-Quality-Observatory-Orchestrator/)](https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/oeg-upm/Software-Quality-Observatory-Orchestrator)
+[![Project Status: Active ](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](https://www.apache.org/licenses/LICENSE-2.0)[![GitHub release](https://img.shields.io/github/v/release/oeg-upm/Software-Quality-Observatory-Orchestrator?include_prereleases)](https://github.com/oeg-upm/Software-Quality-Observatory-Orchestrator/releases)![RSFC_Coverage](https://img.shields.io/badge/rsfc-coverage_83%25-green)
+
 
 # Software Quality Observatory Orchestrator
 
@@ -81,7 +83,7 @@ RESQUI uses the same staging, state and removed-result deletion pattern as RSFC.
 
 ### rsmetacheck-bot
 
-The `rsmetacheck-bot:latest` and `rsmetacheck-bot-conf:latest` images contain rsmetacheck-bot 0.6.2 and the required NLTK/SOMEF resources.
+`rsmetacheck-bot-conf:latest` is built from `integrations/rsmetacheck-bot`, using `ghcr.io/softwareunderstanding/rsmetacheck-bot:0.6.3` as its base. The local Dockerfile adds NLTK resources and SOMEF configuration; the bot's source code is no longer vendored in SQOO.
 
 n8n generates a `config.json` with the complete inventory. The bot locates the previous snapshot, compares commits and copies the artifacts from unchanged repositories. Reports are stored in `outputs/sw-metadata-bot/<project>/runs/<snapshot>/`; this path is kept for compatibility with the SOCA portal even though the executable is now `rsmetacheck-bot`.
 
@@ -195,8 +197,8 @@ just check-deps
 - RSFC 0.2.2: <https://github.com/oeg-upm/rsfc/releases>
 - SOMEF 0.11.5: <https://github.com/KnowledgeCaptureAndDiscovery/somef/releases/tag/0.11.5>
 - DashVERSE 0.3.0: <https://github.com/EVERSE-ResearchSoftware/DashVERSE/releases/tag/v0.3.0>
-- rsmetacheck-bot 0.6.2: <https://github.com/SoftwareUnderstanding/rsmetacheck-bot/releases>
-- RsMetaCheck >= 0.3.8: <https://github.com/SoftwareUnderstanding/rsmetacheck/releases>
+- rsmetacheck-bot 0.6.3: <https://github.com/SoftwareUnderstanding/rsmetacheck-bot/releases>
+- RsMetaCheck >= 0.3.9: <https://github.com/SoftwareUnderstanding/rsmetacheck/releases>
 - SALTBot 0.0.1 (latest official release; local adaptation 0.1.0): <https://github.com/SoftwareUnderstanding/SALTbot/releases/tag/v0.0.1>
 - Ollama: <https://ollama.com/>
 
@@ -245,10 +247,11 @@ Equivalent commands:
 docker build -t soca-heavy containers/soca_container
 docker build -t rsfc-heavy containers/rsfc_container
 docker build -t resqui-heavy containers/resqui_container
-docker build -t rsmetacheck-bot integrations/rsmetacheck-bot
-docker build -t rsmetacheck-bot-conf containers/rsmetacheck-bot_container
+docker build -t rsmetacheck-bot-conf:latest integrations/rsmetacheck-bot
 docker build -t saltbot-heavy containers/saltbot_container/SALTBot
 ```
+
+Docker downloads the pinned rsmetacheck-bot base image from GHCR during the build; no separate local base-image build is needed.
 
 These are the SQOO orchestrator images. DashVERSE's own images (`dashverse/backend` and `dashverse/frontend`) are not built with these scripts: `just deploy` builds them from `integrations/DashVERSE` using `minikube image build`.
 

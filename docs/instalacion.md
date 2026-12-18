@@ -48,12 +48,11 @@ Se pueden usar `scripts/build-docker-images.sh` en WSL/Linux o `scripts/build-do
 docker build -t soca-heavy:latest containers/soca_container
 docker build -t rsfc-heavy:latest containers/rsfc_container
 docker build -t resqui-heavy:latest containers/resqui_container
-docker build -t rsmetacheck-bot:latest integrations/rsmetacheck-bot
-docker build -t rsmetacheck-bot-conf:latest containers/rsmetacheck-bot_container
+docker build -t rsmetacheck-bot-conf:latest integrations/rsmetacheck-bot
 docker build -t saltbot-heavy:latest containers/saltbot_container/SALTBot
 ```
 
-La imagen `rsmetacheck-bot-conf` debe construirse después de `rsmetacheck-bot`, ya que hereda de ella.
+El Dockerfile de `integrations/rsmetacheck-bot` descarga la base `ghcr.io/softwareunderstanding/rsmetacheck-bot:0.6.3` y añade los recursos NLTK y la configuración de SOMEF. Solo se construye `rsmetacheck-bot-conf:latest`; no se necesita el código fuente del bot ni otra imagen base local.
 
 Estas son las imágenes del orquestador SQOO. Las imágenes propias de DashVERSE (`dashverse/backend` y `dashverse/frontend`) no se construyen con estos scripts: las construye `just deploy` desde `integrations/DashVERSE` usando `minikube image build`.
 

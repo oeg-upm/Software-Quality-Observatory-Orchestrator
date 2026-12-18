@@ -71,10 +71,10 @@ https://github.com/KnowledgeCaptureAndDiscovery/somef/releases/tag/0.11.5
 - DASHVERSE 0.3.0: 
 https://github.com/EVERSE-ResearchSoftware/DashVERSE/releases/tag/v0.3.0
 
-- rsmetacheck-bot 0.6.2:
+- rsmetacheck-bot 0.6.3 (imagen base `ghcr.io/softwareunderstanding/rsmetacheck-bot:0.6.3`):
 https://github.com/SoftwareUnderstanding/rsmetacheck-bot/releases
 
-- RsMetaCheck >=0.3.8:
+- RsMetaCheck >=0.3.9:
 https://github.com/SoftwareUnderstanding/rsmetacheck/releases
 
 - SALTBot 0.0.1 (última release oficial; adaptación local 0.1.0):

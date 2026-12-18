@@ -1,0 +1,12 @@
+title = "SQOO gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "False positives in vendored SOCA examples, temporary metadata and generated portals"
+paths = [
+  '''containers/soca_container/soca/example/''',
+  '''containers/soca_container/soca/tmp/''',
+  '''containers/soca_container/soca/src/linkeddata_portal/''',
+]

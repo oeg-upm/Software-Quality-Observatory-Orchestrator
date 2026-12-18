@@ -36,7 +36,7 @@ RESQUI utiliza el mismo patrón de staging, estado y eliminación de resultados 
 
 ## rsmetacheck-bot
 
-Las imágenes `rsmetacheck-bot:latest` y `rsmetacheck-bot-conf:latest` contienen rsmetacheck-bot 0.6.2 y los recursos NLTK/SOMEF necesarios.
+`rsmetacheck-bot-conf:latest` se construye desde `integrations/rsmetacheck-bot` sobre `ghcr.io/softwareunderstanding/rsmetacheck-bot:0.6.3`, que requiere RsMetaCheck >=0.3.9. La carpeta local contiene únicamente el Dockerfile y `initial_configs.sh`: añade recursos NLTK y configura SOMEF, sin mantener el código fuente del bot dentro de SQOO.
 
 n8n genera un `config.json` con el inventario completo. El bot localiza la snapshot anterior, compara commits y copia los artefactos de repositorios sin cambios. Los informes se guardan en `outputs/sw-metadata-bot/<project>/runs/<snapshot>/`. Esta ruta conserva el nombre histórico para que el portal SOCA pueda reutilizar los informes existentes.
 

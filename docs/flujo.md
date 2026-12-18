@@ -48,7 +48,7 @@ Los subworkflows reciben `repos_url` y `repos_removed`:
 
 ## 3. rsmetacheck-bot
 
-rsmetacheck-bot 0.6.2 recibe el inventario completo, no solo el lote actualizado. Esto permite que cada snapshot mantenga todos los repositorios.
+rsmetacheck-bot 0.6.3 se ejecuta mediante `rsmetacheck-bot-conf:latest`, derivada de la imagen publicada en GHCR. Recibe el inventario completo, no solo el lote actualizado, para mantener todos los repositorios en cada snapshot.
 
 El bot:
 

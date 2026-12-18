@@ -1,0 +1,33 @@
+name: tests
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile own Python code
+        run: |
+          python -m compileall -q \
+            containers/soca_container/soca_runner \
+            containers/rsfc_container/rsfc_runner \
+            containers/resqui_container/resqui_runner \
+            containers/dashverse_runner
+
+      - name: Validate n8n workflow JSON
+        run: |
+          for f in containers/n8n_container/workflows/*.json; do
+            python -m json.tool "$f" > /dev/null || exit 1
+          done

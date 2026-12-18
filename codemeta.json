@@ -36,6 +36,7 @@
 
 "author": {
   "@id": "https://orcid.org/0009-0000-3795-2767",
+  "identifier": "https://orcid.org/0009-0000-3795-2767",
   "@type": "Person",
   "givenName": "Sergio",
   "familyName": "Zaballos Herrera",
@@ -53,8 +54,35 @@
     }
   }
 },
+"contributor": [
+  {
+    "@id": "https://orcid.org/0009-0000-3795-2767",
+    "identifier": "https://orcid.org/0009-0000-3795-2767",
+    "@type": "Person",
+    "givenName": "Sergio",
+    "familyName": "Zaballos Herrera",
+    "email": "s.zaballosh@gmail.com"
+  },
+  {
+    "@id": "https://orcid.org/0000-0003-0454-7145",
+    "identifier": "https://orcid.org/0000-0003-0454-7145",
+    "@type": "Person",
+    "givenName": "Daniel",
+    "familyName": "Garijo Verdejo",
+    "email": "daniel.garijo@upm.es"
+  },
+  {
+    "@id": "https://orcid.org/0000-0003-4112-6825",
+    "identifier": "https://orcid.org/0000-0003-4112-6825",
+    "@type": "Person",
+    "givenName": "Esteban",
+    "familyName": "González Guardia",
+    "email": "esteban.gonzalez@upm.es"
+  }
+],
 "maintainer": {
   "@id": "https://orcid.org/0009-0000-3795-2767",
+  "identifier": "https://orcid.org/0009-0000-3795-2767",
   "@type": "Person",
   "givenName": "Sergio",
   "familyName": "Zaballos Herrera",

@@ -1,0 +1,31 @@
+# Dependabot configuration for SQOO.
+# Checks for new versions of the dependencies of SQOO's own code and opens pull requests to update them.
+
+version: 2
+
+updates:
+  # Versions of the GitHub Actions used in .github/workflows/
+  # (actions/checkout, actions/setup-python, docker/build-push-action...).
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+
+  # Python dependencies of the SOCA, RSFC and RESQUI workers
+  # (pyproject.toml + poetry.lock of each container).
+  - package-ecosystem: "pip"
+    directories:
+      - "/containers/soca_container"
+      - "/containers/rsfc_container"
+      - "/containers/resqui_container"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    groups:
+      python-dependencies:
+        patterns:
+          - "*"

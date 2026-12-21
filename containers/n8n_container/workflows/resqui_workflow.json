@@ -1,15 +1,17 @@
 {
-  "name": "resqui_workflow",
+  "name": "resqui_workflowV2",
   "nodes": [
     {
-      "parameters": {},
+      "parameters": {
+        "amount": 120
+      },
       "type": "n8n-nodes-base.wait",
       "typeVersion": 1.1,
       "position": [
-        -4624,
-        336
+        -96,
+        480
       ],
-      "id": "58a67250-fd62-4b87-9c8e-907fe85ef392",
+      "id": "0b1e45e8-9daa-4497-8347-1557f87320d7",
       "name": "Wait1",
       "webhookId": "6ddc46bd-8f5f-45d5-a3d0-03f984f5d555"
     },
@@ -20,10 +22,10 @@
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        -5344,
-        80
+        -816,
+        224
       ],
-      "id": "e488fd3a-7c23-4d3b-8f89-ac484a389a61",
+      "id": "9cbe6214-8154-4e5d-9bd5-8a6c60532a57",
       "name": "Execute resqui-runner"
     },
     {
@@ -34,10 +36,10 @@
       "type": "n8n-nodes-base.executeWorkflowTrigger",
       "typeVersion": 1.1,
       "position": [
-        -5600,
-        80
+        -1072,
+        224
       ],
-      "id": "3b4d6d43-e10d-4061-92d1-42c52351820d",
+      "id": "8162a643-61fe-49b6-9177-cb782cabc834",
       "name": "Trigger"
     },
     {
@@ -47,24 +49,11 @@
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        -5152,
-        208
+        -624,
+        352
       ],
-      "id": "8e02619d-c313-46d7-8099-0c3b036f7192",
+      "id": "c1ccb17d-87b4-4fbd-be34-66e779559585",
       "name": "read resqui status"
-    },
-    {
-      "parameters": {
-        "jsCode": "const status = JSON.parse($json.stdout.trim());\n\nreturn [{\n  json: status,\n}];"
-      },
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        -4992,
-        208
-      ],
-      "id": "86f22f8a-4138-42ff-a032-b811ad32e023",
-      "name": "parse resqui status"
     },
     {
       "parameters": {
@@ -80,7 +69,7 @@
                 },
                 "conditions": [
                   {
-                    "leftValue": "={{ $json.status }}",
+                    "leftValue": "={{ JSON.parse($json.stdout).status }}",
                     "rightValue": "processing",
                     "operator": {
                       "type": "string",
@@ -103,7 +92,7 @@
                 "conditions": [
                   {
                     "id": "8fa95cc1-dae4-403c-afa0-c570344e7a6e",
-                    "leftValue": "={{ $json.status }}",
+                    "leftValue": "={{ JSON.parse($json.stdout).status }}",
                     "rightValue": "completed",
                     "operator": {
                       "type": "string",
@@ -126,7 +115,7 @@
                 "conditions": [
                   {
                     "id": "e8a46ade-5ab6-4a93-b495-f35a92c66d49",
-                    "leftValue": "={{ $json.status }}",
+                    "leftValue": "={{ JSON.parse($json.stdout).status }}",
                     "rightValue": "failed",
                     "operator": {
                       "type": "string",
@@ -145,10 +134,10 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.4,
       "position": [
-        -4800,
-        208
+        -272,
+        352
       ],
-      "id": "e8e25f70-b38e-430d-a73f-b883fe9427a4",
+      "id": "5702ef5c-3e85-4579-8b5f-94a228fc96ee",
       "name": "Switch"
     },
     {
@@ -158,10 +147,10 @@
       "type": "n8n-nodes-base.stopAndError",
       "typeVersion": 1,
       "position": [
-        -4416,
-        224
+        112,
+        368
       ],
-      "id": "80dd6f58-3c6a-4d0f-b8b9-cef23dba49c3",
+      "id": "d62571fb-6512-4ae0-af37-8ce948c22b7b",
       "name": "Stop and Error"
     },
     {
@@ -171,10 +160,10 @@
       "type": "n8n-nodes-base.merge",
       "typeVersion": 3.2,
       "position": [
-        -4528,
-        -144
+        0,
+        0
       ],
-      "id": "a920e98e-7bf6-4bed-a5a7-591be9ed5292",
+      "id": "40132323-f215-4a79-89c1-be802617e090",
       "name": "Merge"
     }
   ],
@@ -222,17 +211,6 @@
       "main": [
         [
           {
-            "node": "parse resqui status",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "parse resqui status": {
-      "main": [
-        [
-          {
             "node": "Switch",
             "type": "main",
             "index": 0
@@ -266,16 +244,15 @@
       ]
     }
   },
-  "active": false,
+  "active": true,
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "bd1204d6-3355-4103-81bd-004851ab723f",
+  "versionId": "2125df3d-da2e-4e80-887f-3ccda310b56b",
   "meta": {
-    "instanceId": "6177bb2190c233fe58db666087bf366235934ab541d37ef1876770361a8041d0"
+    "instanceId": "6ae01ffae2746b93227f3cb88de56051eafa6b20bd70620b9c013973f40b4cc3"
   },
-  "nodeGroups": [],
-  "id": "OOgwrx23wgLKGuZR",
+  "id": "E6fvoYmSt41Kydea",
   "tags": []
 }

@@ -40,8 +40,15 @@ class RepositoryRef:
 class RepositorySnapshot:
     repository: RepositoryRef
     updated_at: str
+    # GitHub devuelve null en repositorios sin ningún push
+    pushed_at: str | None
     archived: bool
     disabled: bool
+
+    # Última actividad conocida: updated_at no cambia con los push, pushed_at sí
+    @property
+    def last_activity_at(self) -> str:
+        return latest_activity(self.updated_at, self.pushed_at)
 
     # Convierte el snapshot al formato persistido en repository-state.json
     def to_state_entry(
@@ -55,6 +62,7 @@ class RepositorySnapshot:
 
         return {
             "updated_at": self.updated_at,
+            "pushed_at": self.pushed_at,
             "source": source,
             "owner": self.repository.owner,
             "name": self.repository.name,
@@ -67,6 +75,18 @@ class RepositoryChanges:
     updated: list[str]
     removed: list[str]
     pending_state: dict[str, Any]
+
+
+# Devuelve la fecha más reciente entre updated_at y pushed_at.
+# GitHub usa ISO 8601 en UTC con el mismo formato, por lo que se comparan como texto.
+def latest_activity(
+    updated_at: str,
+    pushed_at: str | None,
+) -> str:
+    if pushed_at is None:
+        return updated_at
+
+    return max(updated_at, pushed_at)
 
 
 # Valida una URL GitHub y devuelve sus datos en un formato normalizado
@@ -248,12 +268,14 @@ def fetch_current_github_repository_state(
         ) from exc
 
     updated_at = payload.get("updated_at")
+    pushed_at = payload.get("pushed_at")
     archived = payload.get("archived")
     disabled = payload.get("disabled")
     html_url = payload.get("html_url")
 
     if (
         not isinstance(updated_at, str)
+        or not (pushed_at is None or isinstance(pushed_at, str))
         or not isinstance(archived, bool)
         or not isinstance(disabled, bool)
         or not isinstance(html_url, str)
@@ -267,6 +289,7 @@ def fetch_current_github_repository_state(
     return RepositorySnapshot(
         repository=canonical_repository,
         updated_at=updated_at,
+        pushed_at=pushed_at,
         archived=archived,
         disabled=disabled,
     )
@@ -302,6 +325,17 @@ def calculate_incremental_repository_changes(
                 f"Missing updated_at for: {repository_url}"
             )
 
+        # pushed_at es opcional: los estados anteriores solo guardaban updated_at
+        previous_pushed_at = entry.get("pushed_at")
+
+        if not (
+            previous_pushed_at is None
+            or isinstance(previous_pushed_at, str)
+        ):
+            raise RuntimeError(
+                f"Invalid pushed_at for: {repository_url}"
+            )
+
         repository = parse_github_repository_url(repository_url)
 
         previous_by_key[repository.comparison_key] = (
@@ -333,10 +367,15 @@ def calculate_incremental_repository_changes(
     for key, (snapshot, source) in current_by_key.items():
         previous = previous_by_key.get(key)
 
+        # Se compara la última actividad para detectar también los push,
+        # que no modifican updated_at en la API de GitHub
         if (
             previous is None
-            or previous[1]["updated_at"]
-            != snapshot.updated_at
+            or latest_activity(
+                previous[1]["updated_at"],
+                previous[1].get("pushed_at"),
+            )
+            != snapshot.last_activity_at
         ):
             updated.append(snapshot.repository.url)
 

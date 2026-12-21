@@ -15,11 +15,12 @@
 - Unificado el build de `rsmetacheck-bot-conf` en `integrations/rsmetacheck-bot`, conservando los recursos NLTK y la configuración de SOMEF; documentación actualizada en español e inglés.
 
 # SOCA
+- Mejorada detección de updates/pushes en repositorios
 
 # RSFC
 
 # RESQUI
-
+- Update de resqui_workflow
 # DashVERSE
 
 # OLLAMA

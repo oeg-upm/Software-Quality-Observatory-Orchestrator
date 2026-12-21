@@ -1,5 +1,5 @@
 FROM alpine:3.22 AS alpine
-FROM n8nio/n8n:latest
+FROM n8nio/n8n:2.22.6
 
 USER root
 

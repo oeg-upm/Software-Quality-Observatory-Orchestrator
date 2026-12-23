@@ -641,40 +641,47 @@ class Metadata(object):
         import bibtexparser
 
         try:
-            bib_database = bibtexparser.loads(bibtex)
-            entry = bib_database.entries[0] if bib_database.entries else {}
+            library = bibtexparser.parse_string(bibtex)
 
-            return entry 
+            if not library.entries:
+                return {}
+
+            return {
+                field.key.lower(): field.value
+                for field in library.entries[0].fields
+            }
 
         except Exception:
             return {}
+
     def format_bibtex(self, bibtex):
         import bibtexparser
-        from bibtexparser.bwriter import BibTexWriter
 
         if not bibtex:
             return ""
 
         try:
-            bib_database = bibtexparser.loads(bibtex)
+            library = bibtexparser.parse_string(bibtex)
 
-            writer = BibTexWriter()
+            # bibtexparser 2 no lanza excepción si falla el parseo:
+            # registra el bloque en failed_blocks
+            if library.failed_blocks or not library.entries:
+                return str(bibtex).strip()
+
+            bibtex_format = bibtexparser.BibtexFormat()
 
             # Sangría de los campos
-            writer.indent = "    "
+            bibtex_format.indent = "    "
 
             # Alinear los signos =
-            writer.align_values = True
-
-            # No reordenar las diferentes entradas
-            writer.order_entries_by = None
+            bibtex_format.value_column = "auto"
 
             # Separación entre entradas si hubiera varias
-            writer.entry_separator = "\n\n"
+            bibtex_format.block_separator = "\n\n"
 
-            formatted_bibtex = bibtexparser.dumps(
-                bib_database,
-                writer=writer
+            formatted_bibtex = bibtexparser.write_string(
+                library,
+                bibtex_format=bibtex_format,
             )
 
             return formatted_bibtex.strip()

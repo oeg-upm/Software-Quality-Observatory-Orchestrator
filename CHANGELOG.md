@@ -4,6 +4,7 @@
 - Añadido el badge de Software Heritage al README.
 - Activada la compresión gzip de las respuestas JSON en Nginx.
 - Integrada la documentación de SALTBot en `docs/flujo.md` y `docs/desarrollo.md`, eliminando `docs/saltbot.md`.
+- Fijada versión de n8n a la 2.22.6 en su dockerfile
 
 # Metadatos
 - Añadidos en `codemeta.json` el `identifier` ORCID del autor y mantenedor, los `contributor` y las versiones de los requisitos de software.
@@ -16,7 +17,7 @@
 
 # SOCA
 - Mejorada detección de updates/pushes en repositorios
-
+- Update de parser y format de bibtexs a la versión de `bibtexparser` 2.
 # RSFC
 
 # RESQUI
